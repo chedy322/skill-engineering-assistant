@@ -10,6 +10,17 @@ from google.genai import types
 
 dotenv.load_dotenv()  # Load environment variables from .env file
 
+
+def _print_help(registry: SkillRegistry) -> None:
+    print("Built-in commands:")
+    print("  /help  List built-in commands and available skills")
+    print("  /exit  Exit the assistant")
+    print("Available skills:")
+    for skill_name in registry.names:
+        skill = registry.skills[skill_name]
+        print(f"  /{skill_name}  {skill.description}")
+
+
 def main():
     # Load the skill registry
     skills_root = Path("./skills")
@@ -30,6 +41,11 @@ You are a helpful engineering assistant.
         
         if user_input.startswith("/"):
             cmd, *rest = user_input[1:].split(" ", 1)
+            if cmd == "help":
+                _print_help(registry)
+                continue
+            if cmd == "exit":
+                break
             if cmd in registry.names:
                 system_prompt += f"[Active Skill: {cmd}]\n{registry.load_body(cmd)}"
             user_input = rest[0] if rest else ""

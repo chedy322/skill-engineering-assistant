@@ -7,6 +7,7 @@ A small command-line engineering assistant built with Google's Gemini API. It di
 - Interactive command-line conversation with Gemini.
 - Discovers skills from `skills/<skill-name>/SKILL.md`.
 - Supports explicitly activating a skill with a slash command such as `/pr-writer`.
+- Provides `/help` to list built-in commands and available skills, and `/exit` to leave the assistant cleanly.
 - Exposes `load_skill` and `read_skill_file` function tools so the model can load skill instructions and supporting files as needed.
 - Keeps the conversation history for the duration of the CLI process.
 
@@ -45,6 +46,11 @@ uv run python main.py
 ```
 
 The program prompts with `User:`. Enter a request and press Enter. The assistant continues prompting until you stop the process (for example, with Ctrl+C).
+
+### Built-in commands
+
+- `/help` lists the built-in commands and skills available in the current run.
+- `/exit` exits the assistant cleanly.
 
 ## Using skills
 
